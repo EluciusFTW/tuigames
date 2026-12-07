@@ -105,16 +105,17 @@ internal. A component never ends the program or chooses where data lives on its 
 
 To add a game: create `src/<Game>.Core/` following the same shape, add a case for it to `Menu.Game` and
 `Menu.entries` in `src/Tuigames.Cli/Menu.fs` and to the `Screen` and `Msg` types in `Program.fs`, and copy one of
-the publish workflows.
+the publish workflows (pointing it and its `nbgv` step at the new folder) and a `version.json`.
 
 ### Publishing
 
 Each library is published to NuGet by its own workflow when changes under its folder are pushed to `main`:
-[`tuisweeper-publish.yml`](.github/workflows/tuisweeper-publish.yml) for `src/Tuisweeper.Core/` (and the root
-`version.json`), [`tui48-publish.yml`](.github/workflows/tui48-publish.yml) for `src/Tui48.Core/`. The executable
-is not packed. Versions come from [Nerdbank.GitVersioning](https://github.com/dotnet/Nerdbank.GitVersioning): a
-`version.json` sets major.minor (the root one for tuisweeper, `src/Tui48.Core/version.json` for tui48), the commit
-count the patch. To try a package locally before publishing:
+[`tuisweeper-publish.yml`](.github/workflows/tuisweeper-publish.yml) for `src/Tuisweeper.Core/`,
+[`tui48-publish.yml`](.github/workflows/tui48-publish.yml) for `src/Tui48.Core/`. The executable is not packed.
+Versions come from [Nerdbank.GitVersioning](https://github.com/dotnet/Nerdbank.GitVersioning): every project
+(the CLI included) has its own `version.json` that sets major.minor, the commit count the patch. The CLI's
+major.minor follows the SpectreTuff packages the games use: when you bump `EluciusFTW.SpectreTuff` to a new
+major.minor, set `src/Tuigames.Cli/version.json` to match. To try a package locally before publishing:
 
 ```sh
 dotnet pack src/Tui48.Core -c Release -o ~/nuget-local

@@ -7,7 +7,6 @@ on:
     branches: [main]
     paths:
       - "src/Tuisweeper.Core/**"
-      - "version.json"
   workflow_dispatch:
 
 jobs:
@@ -24,6 +23,7 @@ jobs:
       - uses: dotnet/nbgv@master
         id: nbgv
         with:
+          path: src/Tuisweeper.Core
           setCommonVars: true
 
       - run: "echo 'PackageVer: ${{ steps.nbgv.outputs.NuGetPackageVersion }}'"
