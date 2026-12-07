@@ -9,8 +9,8 @@
     <PackageTags>tui console 2048 puzzle game spectre spectre.tui spectretuff elmish mvu FSharp F#</PackageTags>
     <PackageId>EluciusFTW.Tui48</PackageId>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/EluciusFTW/tuisweeper</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/EluciusFTW/tuisweeper</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/EluciusFTW/tuigames</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/EluciusFTW/tuigames</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>

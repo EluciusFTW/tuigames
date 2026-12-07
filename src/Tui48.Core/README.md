@@ -15,7 +15,7 @@ Based on the original [2048](https://github.com/gabrielecirulli/2048) by Gabriel
 ```fsharp
 open Tui48
 
-// Highscores: Store.defaultFile (shared with the standalone game), Store.file path,
+// Highscores: Store.defaultFile (shared with the tuigames CLI), Store.file path,
 // Store.none, or your own { Load = ...; Save = ... }.
 let deps = Tui48.Dependencies.create Highscore.Store.defaultFile
 
@@ -38,4 +38,5 @@ presses to it as `Tui48.InputMsg key`, render `Tui48.view` on top of your view, 
 what `Closed` means, e.g. hiding the overlay instead of exiting. Keep the `cmd` returned along with
 `Closed`: it saves a new highscore of the game in progress.
 
-See `src/Tuigames.Cli` in this repository for a host that embeds this and other games behind a menu.
+To just play it, install the [tuigames](https://github.com/EluciusFTW/tuigames) CLI, which hosts this and other
+games behind a menu; its `src/Tuigames.Cli` is a worked example of embedding several games.

@@ -67,9 +67,12 @@ module Store =
   }
 
   /// A plain-text file at `path`, one "Difficulty milliseconds" line per record.
-  let file (path: string) : Store = { Load = loadFrom path; Save = saveTo path }
+  let file (path: string) : Store = {
+    Load = loadFrom path
+    Save = saveTo path
+  }
 
-  /// The standalone game's file (~/.config/tuisweeper/highscores.txt or %APPDATA%\tuisweeper),
+  /// The `tuigames` CLI's file (~/.config/tuisweeper/highscores.txt or %APPDATA%\tuisweeper),
   /// so records are shared with it. Falls back to `none` if no user folder can be found.
   let defaultFile: Store = defaultPath |> Option.map file |> Option.defaultValue none
 

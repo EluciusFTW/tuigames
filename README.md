@@ -1,8 +1,12 @@
 # tuigames
 
 Single-player terminal games built with [SpectreTuff](https://github.com/EluciusFTW/SpectreTuff)
-(Spectre.Tui) and Elmish. Play them from one launcher, or embed any game as a component in your own Elmish
-application via its NuGet package (see [Project structure](#project-structure)).
+(Spectre.Tui) and Elmish.
+
+- **Play**: the `tuigames` CLI is the entry point. It opens a menu of all games (see
+  [Running / Installing](#running--installing)).
+- **Embed**: each game is also a widget you can drop into your own SpectreTuff.Elmish application, published as
+  its own NuGet package (see [Project structure](#project-structure)).
 
 | Game           | What it is                       | Package                                                                      |
 | -------------- | -------------------------------- | ---------------------------------------------------------------------------- |

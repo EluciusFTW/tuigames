@@ -72,7 +72,7 @@ module Store =
     Save = saveTo path
   }
 
-  /// The standalone game's file (~/.config/tui48/highscores.txt or %APPDATA%\tui48),
+  /// The `tuigames` CLI's file (~/.config/tui48/highscores.txt or %APPDATA%\tui48),
   /// so records are shared with it. Falls back to `none` if no user folder can be found.
   let defaultFile: Store = defaultPath |> Option.map file |> Option.defaultValue none
 
